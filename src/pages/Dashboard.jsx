@@ -1,39 +1,32 @@
-import { useState } from 'react'
-import useAuth from '../context/useAuth'
-import { signOut } from '../services/authService'
+import MonthlyOverview from '../components/dashboard/MonthlyOverview'
 
 function Dashboard() {
-  const { user } = useAuth()
-  const [error, setError] = useState('')
-  const [loggingOut, setLoggingOut] = useState(false)
-
-  const handleLogout = async () => {
-    setError('')
-    setLoggingOut(true)
-
-    try {
-      await signOut()
-    } catch (error) {
-      setError(error.message)
-    } finally {
-      setLoggingOut(false)
-    }
-  }
-
   return (
-    <main>
-      <h1>MyMoneyTracker</h1>
+    <div className="dashboard-page">
+      <div className="dashboard-welcome">
+        <h2>Welcome to MyMoneyTracker</h2>
+        <p>Here is your financial overview.</p>
+      </div>
 
-      <p>Welcome to your dashboard.</p>
+      <div className="summary-grid">
+        <div className="summary-card">
+          <p>Total Balance</p>
+          <h2>₹0.00</h2>
+        </div>
 
-      <p>Logged in as: {user?.email}</p>
+        <div className="summary-card">
+          <p>Total Income</p>
+          <h2>₹0.00</h2>
+        </div>
 
-      {error && <p role="alert">{error}</p>}
+        <div className="summary-card">
+          <p>Total Expenses</p>
+          <h2>₹0.00</h2>
+        </div>
+      </div>
 
-      <button onClick={handleLogout} disabled={loggingOut}>
-        {loggingOut ? 'Logging out...' : 'Logout'}
-      </button>
-    </main>
+      <MonthlyOverview />
+    </div>
   )
 }
 
