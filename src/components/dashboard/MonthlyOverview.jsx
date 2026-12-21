@@ -1,3 +1,4 @@
+
 import {
   BarChart,
   Bar,
@@ -28,35 +29,74 @@ function MonthlyOverview() {
 
       <div className="chart-container">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={monthlyData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+          <BarChart
+            data={monthlyData}
+            margin={{ top: 10, right: 10, left: 5, bottom: 5 }}
+            barGap={8}
+          >
+            <CartesianGrid
+              strokeDasharray="4 5"
+              stroke="#eae8df"
+              vertical={false}
+            />
 
-            <XAxis dataKey="month" stroke="#94a3b8" />
+            <XAxis
+              dataKey="month"
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: '#85877f', fontSize: 12 }}
+              dy={10}
+            />
 
-            <YAxis stroke="#94a3b8" />
+            <YAxis
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: '#85877f', fontSize: 12 }}
+              tickFormatter={(value) => `₹${value / 1000}k`}
+            />
 
             <Tooltip
+              formatter={(value) => [
+                `₹${Number(value).toLocaleString('en-IN')}`,
+                undefined,
+              ]}
               contentStyle={{
-                background: '#1e293b',
-                border: '1px solid #334155',
-                borderRadius: '8px',
+                background: '#263b2d',
+                border: '1px solid #405846',
+                borderRadius: '10px',
+                color: '#f5f4ef',
+                boxShadow: '0 8px 20px rgba(38, 59, 45, 0.15)',
+              }}
+              labelStyle={{
+                color: '#ffffff',
+                marginBottom: '6px',
               }}
             />
 
-            <Legend />
+            <Legend
+              verticalAlign="top"
+              align="right"
+              iconType="circle"
+              wrapperStyle={{
+                paddingBottom: '20px',
+                fontSize: '13px',
+              }}
+            />
 
             <Bar
               dataKey="income"
               name="Income"
-              fill="#38bdf8"
-              radius={[5, 5, 0, 0]}
+              fill="#526d56"
+              radius={[6, 6, 0, 0]}
+              maxBarSize={38}
             />
 
             <Bar
               dataKey="expenses"
               name="Expenses"
-              fill="#f87171"
-              radius={[5, 5, 0, 0]}
+              fill="#c58b78"
+              radius={[6, 6, 0, 0]}
+              maxBarSize={38}
             />
           </BarChart>
         </ResponsiveContainer>

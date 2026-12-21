@@ -3,6 +3,8 @@ import ProtectedRoute from './components/auth/ProtectedRoute'
 import DashboardLayout from './components/dashboard/DashboardLayout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
+import Categories from './pages/Categories'
+import Transactions from './pages/Transactions'
 
 function App() {
   return (
@@ -12,6 +14,8 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
+          <Route path="categories" element={<Categories />} />
+          <Route path="transactions" element={<Transactions />} />
         </Route>
       </Route>
 
