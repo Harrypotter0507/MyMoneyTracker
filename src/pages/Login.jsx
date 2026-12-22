@@ -1,5 +1,6 @@
+
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import useAuth from '../context/useAuth'
 import { signIn } from '../services/authService'
 import '../styles/auth.css'
@@ -75,7 +76,11 @@ function Login() {
             />
           </div>
 
-          {error && <p className="auth-error" role="alert">{error}</p>}
+          {error && (
+            <p className="auth-error" role="alert">
+              {error}
+            </p>
+          )}
 
           <button
             className="auth-button"
@@ -85,6 +90,10 @@ function Login() {
             {submitting ? 'Signing in...' : 'Login'}
           </button>
         </form>
+
+        <p className="auth-description">
+          Don't have an account? <Link to="/register">Create Account</Link>
+        </p>
       </section>
     </main>
   )

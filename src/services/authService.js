@@ -1,4 +1,23 @@
+
 import { supabase } from '../lib/supabase'
+
+export async function signUp(name, email, password) {
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        full_name: name,
+      },
+    },
+  })
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  return data
+}
 
 export async function signIn(email, password) {
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -24,5 +43,15 @@ export async function signOut() {
 
   if (error) {
     throw new Error('Unable to log out. Please try again.')
+  }
+}
+
+export async function resetPassword(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/reset-password`,
+  })
+
+  if (error) {
+    throw new Error(error.message)
   }
 }
