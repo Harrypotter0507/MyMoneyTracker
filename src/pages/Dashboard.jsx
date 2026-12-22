@@ -1,7 +1,60 @@
 
+import { useEffect, useMemo, useState } from 'react'
 import MonthlyOverview from '../components/dashboard/MonthlyOverview'
+import { getTransactions } from '../services/transactionService'
+
+const currencyFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+
+function formatCurrency(amount) {
+  return currencyFormatter.format(amount)
+}
 
 function Dashboard() {
+  const [transactions, setTransactions] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    async function loadDashboard() {
+      try {
+        setError('')
+        const data = await getTransactions()
+        setTransactions(data || [])
+      } catch (err) {
+        setError(err.message || 'Unable to load dashboard data.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadDashboard()
+  }, [])
+
+  const summary = useMemo(() => {
+    const income = transactions.reduce((total, transaction) => {
+      return transaction.type === 'income'
+        ? total + Number(transaction.amount)
+        : total
+    }, 0)
+
+    const expenses = transactions.reduce((total, transaction) => {
+      return transaction.type === 'expense'
+        ? total + Number(transaction.amount)
+        : total
+    }, 0)
+
+    return {
+      income,
+      expenses,
+      balance: income - expenses,
+    }
+  }, [transactions])
+
   return (
     <div className="dashboard-page">
 
@@ -42,7 +95,9 @@ function Dashboard() {
               <p>Total Balance</p>
               <span className="summary-card-symbol">B</span>
             </div>
-            <h2>₹0.00</h2>
+            <h2>
+              {loading ? 'Loading...' : error ? 'Unavailable' : formatCurrency(summary.balance)}
+            </h2>
             <p className="summary-card-note">
               Your available balance
             </p>
@@ -53,7 +108,9 @@ function Dashboard() {
               <p>Total Income</p>
               <span className="summary-card-symbol">I</span>
             </div>
-            <h2>₹0.00</h2>
+            <h2>
+              {loading ? 'Loading...' : error ? 'Unavailable' : formatCurrency(summary.income)}
+            </h2>
             <p className="summary-card-note">
               Money received
             </p>
@@ -64,17 +121,25 @@ function Dashboard() {
               <p>Total Expenses</p>
               <span className="summary-card-symbol">E</span>
             </div>
-            <h2>₹0.00</h2>
+            <h2>
+              {loading ? 'Loading...' : error ? 'Unavailable' : formatCurrency(summary.expenses)}
+            </h2>
             <p className="summary-card-note">
               Money spent
             </p>
           </div>
 
         </div>
+
+        {error && (
+          <p className="dashboard-error">
+            {error}
+          </p>
+        )}
       </section>
 
       <section className="dashboard-chart-section">
-        <MonthlyOverview />
+        <MonthlyOverview transactions={transactions} />
       </section>
 
       <section className="dashboard-bottom-note">

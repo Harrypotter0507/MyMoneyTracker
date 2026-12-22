@@ -1,4 +1,5 @@
 
+import { useMemo } from 'react'
 import {
   BarChart,
   Bar,
@@ -10,16 +11,58 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 
-const monthlyData = [
-  { month: 'Jan', income: 25000, expenses: 15000 },
-  { month: 'Feb', income: 30000, expenses: 18000 },
-  { month: 'Mar', income: 28000, expenses: 16000 },
-  { month: 'Apr', income: 35000, expenses: 22000 },
-  { month: 'May', income: 32000, expenses: 19000 },
-  { month: 'Jun', income: 40000, expenses: 25000 },
-]
+const currencyFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 2,
+})
 
-function MonthlyOverview() {
+function MonthlyOverview({ transactions = [] }) {
+  const monthlyData = useMemo(() => {
+    const now = new Date()
+    const months = []
+
+    for (let i = 5; i >= 0; i--) {
+      const date = new Date(now.getFullYear(), now.getMonth() - i, 1)
+
+      const year = date.getFullYear()
+      const monthNumber = String(date.getMonth() + 1).padStart(2, '0')
+      const key = `${year}-${monthNumber}`
+
+      months.push({
+        key,
+        month: date.toLocaleDateString('en-IN', {
+          month: 'short',
+        }),
+        income: 0,
+        expenses: 0,
+      })
+    }
+
+    const monthMap = new Map(
+      months.map((month) => [month.key, month])
+    )
+
+    transactions.forEach((transaction) => {
+      const monthKey = transaction.transaction_date?.slice(0, 7)
+      const month = monthMap.get(monthKey)
+
+      if (!month) return
+
+      const amount = Number(transaction.amount)
+
+      if (!Number.isFinite(amount)) return
+
+      if (transaction.type === 'income') {
+        month.income += amount
+      } else if (transaction.type === 'expense') {
+        month.expenses += amount
+      }
+    })
+
+    return months
+  }, [transactions])
+
   return (
     <section className="monthly-overview">
       <div className="section-heading">
@@ -56,9 +99,9 @@ function MonthlyOverview() {
             />
 
             <Tooltip
-              formatter={(value) => [
-                `₹${Number(value).toLocaleString('en-IN')}`,
-                undefined,
+              formatter={(value, name) => [
+                currencyFormatter.format(Number(value)),
+                name,
               ]}
               contentStyle={{
                 background: '#263b2d',

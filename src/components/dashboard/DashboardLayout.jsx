@@ -38,16 +38,19 @@ function DashboardLayout() {
     <div className="dashboard-layout">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <div className="brand-mark">
-  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-    <circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M24 11V36" stroke="currentColor" strokeWidth="1.6" />
-    <path d="M12 19H36" stroke="currentColor" strokeWidth="1.6" />
-    <path d="M15 19L10 29H20L15 19Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-    <path d="M33 19L28 29H38L33 19Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-    <path d="M18 36H30" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-</div>
+          <div
+            className="brand-mark"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <span style={{ fontSize: '30px', fontWeight: 700, lineHeight: 1 }}>
+              ₹
+            </span>
+          </div>
+
           <div>
             <h2>MyMoneyTracker</h2>
             <p>PERSONAL FINANCE</p>
@@ -99,6 +102,7 @@ function DashboardLayout() {
             <p className="header-eyebrow">YOUR FINANCIAL SPACE</p>
             <h1>{pageTitle}</h1>
           </div>
+
           <span className="header-date">
             {new Date().toLocaleDateString('en-IN', {
               day: 'numeric',
